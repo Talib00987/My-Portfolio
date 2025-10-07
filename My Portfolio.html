@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Khwaja Aftab Ahmad — Portfolio</title>
+  <meta name="description" content="Portfolio of Khwaja Aftab Ahmad — BCA, Frontend Developer, Python & ML enthusiast" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1220;--muted:#98a0b3;--accent:#6ee7b7;--accent-2:#7dd3fc;--glass:rgba(255,255,255,0.03);--glass-2:rgba(255,255,255,0.02);--max-w:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui;background:linear-gradient(180deg,#071025 0%,#061226 60%);color:#e6eef8;line-height:1.5;-webkit-font-smoothing:antialiased;}
+    .wrap{max-width:var(--max-w);margin:40px auto;padding:28px;position:relative;z-index:2}
+    header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    /* --- MODIFIED: Profile Picture Path --- */
+    /* Assuming the file is named 'profile-pic.jpg' or 'profile-pic.png' and is in the same folder or easily accessible path. I'll use .jpg as a common placeholder. */
+    .profile-pic{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.05);background-image:url('profile-pic.jpg');background-size:cover;background-position:center;box-shadow:0 0 20px rgba(0,0,0,0.4)}
+    .intro{flex:1}
+    .name{font-size:28px;font-weight:800;margin:0}
+    .role{color:var(--muted);margin-top:6px}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .download{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001;padding:10px 14px;border-radius:10px;border:none;font-weight:700}
+
+    .hero{margin-top:28px;display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .card{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.7);backdrop-filter:blur(6px)}
+
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+    .skill .label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;margin-top:6px;overflow:hidden}
+    .bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 1.2s ease}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+    .project{padding:14px;border-radius:12px;background:rgba(10,15,25,0.55);border:1px solid rgba(255,255,255,0.03);overflow:hidden;position:relative}
+    .project img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px;transition:transform .4s ease}
+    .project:hover img{transform:scale(1.05)}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+
+    /* --- MODIFIED: Certificate Image Path --- */
+    /* Assuming the file is named 'Certificate.jpg' or 'Certificate.png' and is in the same folder or easily accessible path. I'll use .jpg as a common placeholder. */
+    .certificate{width:100%;height:220px;border-radius:10px;background:rgba(255,255,255,0.05);background-image:url('Certificate.jpg');background-size:cover;background-position:center;transition:transform .4s ease;margin-top:12px}
+    .certificate:hover{transform:scale(1.05)}
+
+    footer{margin-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .float-shape{position:fixed;right:-80px;top:10vh;opacity:0.12;width:420px;height:420px;border-radius:45%;filter:blur(40px);background:linear-gradient(135deg,var(--accent),var(--accent-2));transform:rotate(20deg);z-index:0}
+    @media(max-width:920px){.hero{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="float-shape"></div>
+<div class="wrap">
+  <header>
+    <div class="profile-pic"></div>
+    <div class="intro">
+      <p class="name">Khwaja Aftab Ahmad</p>
+      <p class="role">BCA Graduate • Frontend Developer • Python & ML Enthusiast</p>
+      <p><a href="https://www.linkedin.com/in/khwaja-aftab-ahmad-3a2046199" target="_blank" style="color:var(--accent);text-decoration:none">LinkedIn Profile</a></p>
+    </div>
+    <nav>
+      <button class="btn" onclick="scrollToSection('projects')">Projects</button>
+      <button class="btn" onclick="scrollToSection('contact')">Contact</button>
+      <button id="downloadBtn" class="download">Download CV</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <section class="card" id="about">
+      <h2>Hello 👋 I'm <span id="typedName" style="color:var(--accent)">Khwaja</span></h2>
+      <p><strong>Career Objective:</strong> To obtain a challenging position in a reputable IT organization where I can utilize my technical and analytical skills to contribute to organizational growth and develop my professional career while continuously learning emerging technologies.</p>
+      <p style="margin-top:10px">I am a passionate and detail-oriented BCA graduate (2025) from Era University, with a strong foundation in web development, Python programming, and machine learning. Over the past few years, I have worked on various academic and personal projects that enhanced my understanding of front-end design, backend logic, and data analytics. I enjoy building responsive web applications and exploring the potential of AI-driven solutions. My goal is to combine creativity with technology to deliver meaningful digital experiences.</p>
+      <p style="margin-top:10px">Through hands-on practice and internships, I’ve developed a versatile skill set covering HTML, CSS, JavaScript, Python, Streamlit, and MySQL. I’m highly motivated to expand my career in software development and data-driven applications.</p>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <div class="pill">Uttar Pradesh, India</div>
+        <div class="pill">DOB: 25/02/2004</div>
+        <div class="pill">Email: Khwajatalib185@gmail.com</div>
+      </div>
+
+      <h3 style="margin-top:14px">Technical Skills</h3>
+      <div class="skills">
+        <div class="skill"><div class="label">HTML, CSS, JS <span>85%</span></div><div class="bar"><i data-width="85"></i></div></div>
+        <div class="skill"><div class="label">Python & ML <span>72%</span></div><div class="bar"><i data-width="72"></i></div></div>
+        <div class="skill"><div class="label">DBMS / MySQL <span>68%</span></div><div class="bar"><i data-width="68"></i></div></div>
+        <div class="skill"><div class="label">Streamlit / Backend <span>70%</span></div><div class="bar"><i data-width="70"></i></div></div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h3>Internships</h3>
+      <p><strong>Criterion Tech</strong> — 6 Month Part-Time Internship (9AM–5PM)<br/>Worked on ML-powered web applications, where I contributed to data preprocessing, backend integration, and algorithm optimization. I gained real-world experience in model deployment, Python scripting, and web-ML interaction, enhancing both my analytical and collaborative abilities.</p>
+      <p style="margin-top:10px"><strong>Codec Technologies</strong> — Web Developer Internship (Remote)<br/>Duration: 05/07/2025 – 03/10/2025<br/>A 3-month remote internship where I worked on multiple live projects. I developed responsive frontend layouts, fixed UI/UX bugs, and integrated APIs under senior guidance. This experience helped me improve my teamwork, communication, and version control skills while mastering modern web tools.</p>
+
+      <h4 style="margin-top:14px">Certificate</h4>
+      <div class="certificate"></div>
+    </aside>
+  </main>
+
+  <section style="margin-top:28px">
+    <h3 id="projects">Projects</h3>
+    <div class="projects">
+      <article class="project">
+        <img src="unnamed.jpg" alt="E-Garden Website" />
+        <h3>E-GARDEN WEBSITE</h3>
+        <p>A beautiful responsive website with modern UI animations and plant info database.</p>
+      </article>
+      <article class="project">
+        <img src="unnamed (1).jpg" alt="WhatsApp Chat Analysis" />
+        <h3>WHATSAPP CHAT ANALYSIS</h3>
+        <p>Interactive Streamlit web app to analyze chat statistics using Python and ML.</p>
+      </article>
+      <article class="project">
+        <img src="unnamed (2).jpg" alt="Personal Finance Dashboard" />
+        <h3>PERSONAL FINANCE DASHBOARD</h3>
+        <p>A smart finance tracker app with predictive insights using ML.</p>
+      </article>
+    </div>
+
+    <div class="two-col" style="margin-top:20px">
+      <div class="card">
+        <h4>Education</h4>
+        <p>BCA — Era University (2025) • 77%</p>
+        <p>Intermediate — 2021 • 70%</p>
+        <p>High School — 2019 • 82%</p>
+      </div>
+      <div class="card">
+        <h4>Soft Skills & Tools</h4>
+        <ul style="color:var(--muted);margin-left:18px">
+          <li>Communication & interpersonal skills</li>
+          <li>Problem solving & logical thinking</li>
+          <li>Microsoft Office, CorelDraw, Adobe, VS Code, MySQL</li>
+          <li>Languages: English, Hindi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <strong>Get in touch</strong>
+      <p style="color:var(--muted)">Email: <a href="mailto:Khwajatalib185@gmail.com" style="color:var(--accent)">Khwajatalib185@gmail.com</a> • Phone: +91-9839097737</p>
+    </div>
+    <div>
+      <button class="download">Hire / Contact</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    const nameEl=document.getElementById('typedName');const words=['Khwaja Aftab Ahmad','Frontend Developer','Python & ML Enthusiast'];let i=0,j=0,fwd=true;function loop(){const w=words[i];if(fwd){nameEl.textContent=w.slice(0,j+1);j++;if(j===w.length){fwd=false;setTimeout(loop,900);return;}}else{nameEl.textContent=w.slice(0,j-1);j--;if(j===0){fwd=true;i=(i+1)%words.length;setTimeout(loop,300);return;}}setTimeout(loop,80);}loop();
+    document.querySelectorAll('.bar>i').forEach(el=>{const w=el.dataset.width;setTimeout(()=>el.style.width=w+'%',300)});
+  });
+  function scrollToSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
